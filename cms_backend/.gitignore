@@ -4,6 +4,8 @@ __pycache__/
 *$py.class
 
 # Virtual Environment
+myvenv/
+myenv/
 venv/
 env/
 
