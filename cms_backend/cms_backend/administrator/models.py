@@ -1,4 +1,5 @@
 from django.db import models
+from django.contrib.auth.models import User
 
 # --- 1. USER & ACCESS MANAGEMENT ---
 
@@ -19,12 +20,11 @@ class Specialization(models.Model):
 
 class Staff(models.Model):
     staff_id = models.AutoField(primary_key=True)
+    user = models.OneToOneField(User, on_delete=models.CASCADE)
     full_name = models.CharField(max_length=255)
     gender = models.CharField(max_length=10)
     joining_date = models.DateField()
     mobile_number = models.CharField(max_length=15)
-    user_name = models.CharField(max_length=100, unique=True)
-    password = models.CharField(max_length=255)
     role = models.ForeignKey(Role, on_delete=models.CASCADE)
     is_active = models.BooleanField(default=True)
 
